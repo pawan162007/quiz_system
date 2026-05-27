@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CSE Quiz Maker — GATE-Style</title>
+
+  <!-- Fonts: Tech + Readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Share+Tech&display=swap">
+
+  <style>
+    :root{
+      /* Primary tech palette (tweak freely) */
+      --bg-0:#0b1220;         /* deep navy */
+      --bg-1:#0e172a;         /* slate */
+      --acc-1:#00f5d4;        /* cyan mint */
+      --acc-2:#7c3aed;        /* violet */
+      --acc-3:#06b6d4;        /* cyan */
+      --text:#e6e9f0;         /* near white */
+      --muted:#98a2b3;        /* muted text */
+      --glass: rgba(255,255,255,0.06);
+      --glass-bd: rgba(255,255,255,0.14);
+      --shadow: 0 10px 30px rgba(0,0,0,0.45);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --grad-hero: radial-gradient(1200px 600px at 20% 10%, rgba(124,58,237,0.35), transparent 55%),
+                   radial-gradient(1000px 500px at 80% 20%, rgba(6,182,212,0.35), transparent 55%);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", sans-serif;
+      color:var(--text);
+      background: var(--bg-0);
+      overflow-x:hidden;
+    }
+
+    /* Animated gradient grid + subtle circuit overlay */
+    .bg{
+      position:fixed; inset:0; z-index:-3;
+      background:
+        linear-gradient(135deg, #0b1220 0%, #0d1223 30%, #0a1225 60%, #0b1427 100%),
+        var(--grad-hero);
+      filter: saturate(1.05);
+    }
+    .bg::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px) 0 0/48px 48px,
+        linear-gradient(0deg,  rgba(255,255,255,0.04) 1px, transparent 1px) 0 0/48px 48px;
+      mask: radial-gradient(1000px 600px at 50% -10%, rgba(0,0,0,1), rgba(0,0,0,0));
+    }
+    /* Circuit lines (inline SVG via data-URL to avoid external assets) */
+    .bg::after{
+      content:"";
+      position:absolute; inset:0;
+      opacity:0.18;
+      background-image: url('data:image/svg+xml;utf8,\
+        <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">\
+          <defs>\
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">\
+              <stop offset="0" stop-color="%2300f5d4" stop-opacity="0.8"/>\
+              <stop offset="1" stop-color="%237c3aed" stop-opacity="0.8"/>\
+            </linearGradient>\
+          </defs>\
+          <g fill="none" stroke="url(%23g)" stroke-width="1.2">\
+            <path d="M50 120 h200 v60 h100 v-40 h150 v90" />\
+            <circle cx="200" cy="180" r="3" />\
+            <path d="M400 220 h150 v-70 h120 v40 h140" />\
+            <circle cx="520" cy="150" r="3" />\
+            <path d="M80 420 h240 v-50 h120 v100 h160" />\
+            <circle cx="320" cy="370" r="3" />\
+            <path d="M600 520 h180 v-60 h90 v120 h100" />\
+            <circle cx="780" cy="460" r="3" />\
+          </g>\
+        </svg>');
+      background-size: cover;
+      background-position:center;
+      animation: float 24s ease-in-out infinite alternate;
+    }
+    @keyframes float{
+      0%{transform:translateY(-8px) scale(1.01)}
+      100%{transform:translateY(8px) scale(1.02)}
+    }
+
+    header{
+      width:100%;
+      padding:18px 24px;
+    }
+    .nav{
+      max-width:1200px;
+      margin:0 auto;
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      letter-spacing:0.5px;
+    }
+    .logo{
+      width:40px; height:40px; border-radius:10px;
+      background: linear-gradient(135deg, var(--acc-2), var(--acc-3));
+      box-shadow: var(--shadow);
+      position:relative;
+      isolation:isolate;
+    }
+    .logo::after{
+      content:"";
+      position:absolute; inset:8px;
+      border-radius:8px;
+      background: conic-gradient(from 90deg at 50% 50%, rgba(255,255,255,0.2), transparent 40%, rgba(255,255,255,0.2));
+      mix-blend-mode: screen;
+      filter: blur(1px);
+    }
+    .brand-name{
+      font-family:"Share Tech", monospace;
+      font-size:1.15rem;
+      text-transform:uppercase;
+      color:var(--text);
+    }
+    .nav-actions a{
+      text-decoration:none;
+      color:var(--text);
+      padding:10px 14px;
+      border-radius:12px;
+      transition: all .25s ease;
+      border:1px solid transparent;
+    }
+    .nav-actions a:hover{
+      border-color: rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .hero{
+      max-width:1200px;
+      margin:48px auto 24px;
+      padding:24px;
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap:24px;
+    }
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr}
+    }
+
+    .hero-card{
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border:1px solid var(--glass-bd);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:28px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card::after{
+      /* edge glow */
+      content:"";
+      position:absolute; inset:-2px;
+      border-radius: inherit;
+      padding:2px;
+      background: linear-gradient(135deg, rgba(124,58,237,0.35), rgba(6,182,212,0.35));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      pointer-events:none;
+    }
+
+    .kicker{
+      font-family:"Share Tech", monospace;
+      font-size:0.95rem;
+      letter-spacing:1px;
+      color:var(--acc-1);
+      text-transform:uppercase;
+      margin-bottom:8px;
+    }
+    h1{
+      margin:0 0 12px;
+      font-size:clamp(28px, 3.3vw, 54px);
+      line-height:1.05;
+      font-weight:800;
+      letter-spacing:-0.02em;
+    }
+    .subtitle{
+      color:var(--muted);
+      margin:0 0 22px;
+      font-size:clamp(14px, 1.4vw, 18px);
+    }
+
+    .cta-row{
+      display:flex; gap:12px; flex-wrap:wrap;
+    }
+    .btn{
+      appearance:none; border:0; cursor:pointer;
+      font-weight:600; letter-spacing:0.2px;
+      border-radius:12px; padding:12px 16px;
+      transition: transform .15s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+      box-shadow: var(--shadow);
+      display:inline-flex; align-items:center; gap:10px;
+    }
+    .btn-primary{
+      background: linear-gradient(135deg, var(--acc-2), var(--acc-3));
+      color:#0b1120;
+      border:1px solid rgba(0,0,0,0.15);
+    }
+    .btn-primary:hover{ transform: translateY(-1px); }
+    .btn-ghost{
+      background: rgba(255,255,255,0.04);
+      color:var(--text);
+      border:1px solid rgba(255,255,255,0.12);
+    }
+    .btn-ghost:hover{ background: rgba(255,255,255,0.07); transform: translateY(-1px); }
+
+    .upload-card{
+      background: linear-gradient(180deg, rgba(0,245,212,0.07), rgba(124,58,237,0.05));
+      border:1px dashed rgba(255,255,255,0.18);
+      border-radius: var(--radius);
+      padding:22px;
+    }
+    .upload-card h3{
+      margin:0 0 8px;
+      font-weight:700;
+      letter-spacing:0.2px;
+    }
+    .upload-inline{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+    }
+    .file{
+      background: rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.14);
+      border-radius:10px; padding:10px 12px;
+      color:var(--text);
+    }
+
+    .features{
+      max-width:1200px; margin:8px auto 24px; padding:0 24px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:16px;
+    }
+    @media (max-width: 980px){
+      .features{grid-template-columns: 1fr}
+    }
+    .feature{
+      background: var(--glass);
+      border:1px solid var(--glass-bd);
+      border-radius: var(--radius-sm);
+      padding:18px;
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .feature h4{ margin:0 0 6px; font-weight:700; }
+    .feature p{ margin:0; color:var(--muted); }
+
+    footer{
+      max-width:1200px; margin:18px auto 48px; padding:0 24px;
+      color:var(--muted); font-size:14px;
+      display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+    }
+    .chip{
+      background: rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.14);
+      padding:8px 12px;
+      border-radius:999px;
+    }
+
+    /* Accessibility helpers */
+    .sr-only{
+      position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+
+  <header>
+    <nav class="nav" aria-label="Top Navigation">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="brand-name">CSE Quiz Maker</div>
+      </div>
+      <div class="nav-actions">
+        <a href="#create">Create</a>
+        <a href="#upload">Upload</a>
+        <a href="#practice">Practice</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <!-- Left: Headline and CTAs -->
+    <section class="hero-card" aria-labelledby="hero-title">
+      <div class="kicker">GATE-Style • On-Device • CSE</div>
+      <h1 id="hero-title">Build, upload, and practice CS quizzes with precision.</h1>
+      <p class="subtitle">Generate or import GATE-style questions, analyze subjects by topic, and practice with adaptive difficulty tuned for Computer Science & Engineering.</p>
+
+      <div class="cta-row">
+        <a href="#create" class="btn btn-primary">Create Quiz</a>
+        <a href="#practice" class="btn btn-ghost">Start Practice</a>
+      </div>
+
+      <div class="upload-card" id="upload" style="margin-top:18px;">
+        <h3>Upload quiz image (MCQ sheet)</h3>
+        <form action="/" method="post" enctype="multipart/form-data" class="upload-inline" aria-label="Upload quiz image">
+          <label class="sr-only" for="file">Choose image</label>
+          <input id="file" class="file" type="file" name="file" accept="image/*">
+          <button type="submit" class="btn btn-ghost">Upload</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Right: Quick actions -->
+    <aside class="hero-card" id="create" aria-labelledby="quick-actions">
+      <h3 id="quick-actions" style="margin-top:0;">Quick actions</h3>
+      <div style="display:grid; gap:12px; margin-top:8px;">
+        <a class="btn btn-ghost" href="#create-gate">New GATE set (CSE)</a>
+        <a class="btn btn-ghost" href="#upload-parser">Import from image/PDF</a>
+        <a class="btn btn-ghost" href="#topic-bank">Topic-wise bank (DSA/OS/DBMS)</a>
+        <a class="btn btn-ghost" href="#analytics">Performance analytics</a>
+      </div>
+      <div style="margin-top:16px; color:var(--muted); font-size:14px;">
+        Pro tip: Use PNG/JPG scans with good contrast for best OCR accuracy.
+      </div>
+    </aside>
+  </main>
+
+  <section class="features" id="practice" aria-label="Highlights">
+    <article class="feature">
+      <h4>GATE-style engine</h4>
+      <p>MCQ/MSQ with negative marking presets and timed sections aligned to CSE patterns.</p>
+    </article>
+    <article class="feature">
+      <h4>Topic coverage</h4>
+      <p>DSA, Algorithms, OS, DBMS, CN, TOC, Compiler, SE, and Discrete Math ready to go.</p>
+    </article>
+    <article class="feature">
+      <h4>Adaptive practice</h4>
+      <p>Difficulty adapts by accuracy and time-per-question; track accuracy and weak areas.</p>
+    </article>
+  </section>
+
+  <footer>
+    <div>© 2025 CSE Quiz Maker</div>
+    <div class="chip">Built for Computer Science • GATE-ready</div>
+  </footer>
+
+  <!-- Optional: small enhancement for file name preview -->
+  <script>
+    const fileInput = document.getElementById('file');
+    fileInput?.addEventListener('change', () => {
+      if(fileInput.files && fileInput.files[0]){
+        fileInput.title = fileInput.files[0].name;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prompt-based Quiz Generator</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>Prompt-based Quiz Generator</h1>
+        <form action="/prompt_quiz" method="post">
+            <div class="form-group">
+                <label for="subject">Subject:</label>
+                <input type="text" class="form-control" id="subject" name="subject" required>
+            </div>
+            <div class="form-group">
+                <label for="prompt">Prompt / Context / Topic:</label>
+                <textarea class="form-control" id="prompt" name="prompt" rows="4" required placeholder="Enter your prompt, e.g. 'Sorting algorithms in Python'"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="num_questions">Number of Questions:</label>
+                <input type="number" class="form-control" id="num_questions" name="num_questions" min="1" max="50" value="10" required>
+            </div>
+            <div class="form-group">
+                <label for="difficulty">Difficulty:</label>
+                <select class="form-control" id="difficulty" name="difficulty">
+                    <option>Easy</option>
+                    <option selected>Medium</option>
+                    <option>Hard</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="qtype">Question Type:</label>
+                <select class="form-control" id="qtype" name="qtype">
+                    <option selected>MCQ</option>
+                    <option>True/False</option>
+                    <option>Short Answer</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Generate Quiz</button>
+        </form>
+        <a href="/" class="btn btn-secondary mt-3">Back to Home</a>
+    </div>
+</body>
+</html>

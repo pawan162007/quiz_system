@@ -1,0 +1,60 @@
+{% comment %} <!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Result</title>
+</head>
+<body>
+    <h1>Your Quiz Results</h1>
+    <p>Your score: {{ score }} out of {{ total }}</p>
+    <h2>Detailed Feedback</h2>
+    {% for res in results %}
+        <div>
+            <p><strong>Question:</strong> {{ res.question }}</p>
+            <p><strong>Your Answer:</strong> {{ res.user_answer }}</p>
+            <p><strong>Correct Answer:</strong> {{ res.correct_answer }}</p>
+            <p>{% if res.is_correct %}Correct{% else %}Incorrect{% endif %}</p>
+        </div>
+        <hr>
+    {% endfor %}
+    <a href="/">Try another quiz</a>
+</body>
+</html> {% endcomment %}
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Result</title>
+    <!-- Optional: Include Bootstrap for better styling -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Your Quiz Results</h1>
+        <p class="lead">Your score: {{ score }} out of {{ total }}</p>
+        <h2>Feedback</h2>
+        <p>{{ feedback }}</p>
+        <h2>Detailed Feedback</h2>
+        {% for res in results %}
+            <div class="mb-3">
+                <p><strong>Question:</strong> {{ res.question }}</p>
+                <p><strong>Your Answer:</strong> {{ res.user_answer }}</p>
+                <p><strong>Correct Answer:</strong> {{ res.correct_answer }}</p>
+                <p><strong>Result:</strong> {% if res.is_correct %}Correct{% else %}Incorrect{% endif %}</p>
+            </div>
+            <hr>
+        {% endfor %}
+    </div>
+</body>
+</html>
+
+        <div class="mt-4">
+            <h3>Export Quiz</h3>
+            <a href="/export_quiz/{{ quiz_id }}/pdf" class="btn btn-primary" style="margin-right:8px;">Download PDF</a>
+            <a href="/export_quiz/{{ quiz_id }}/docx" class="btn btn-primary" style="margin-right:8px;">Download Word</a>
+            <a href="/export_quiz/{{ quiz_id }}/txt" class="btn btn-primary">Download Text</a>
+        </div>
+        <a href="/" class="btn btn-secondary">Try another quiz</a>
+    </div>
+</body>
+</html>

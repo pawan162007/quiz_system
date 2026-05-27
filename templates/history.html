@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz History</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>Quiz History</h1>
+        {% if history %}
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Quiz ID</th>
+                    <th>Score</th>
+                    <th>Total</th>
+                    <th>Date/Time</th>
+                    <th>Subject</th>
+                    <th>Difficulty</th>
+                    <th>Type</th>
+                    <th>Download</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for q in history %}
+                <tr>
+                    <td>{{ q.quiz_id }}</td>
+                    <td>{{ q.score }}</td>
+                    <td>{{ q.total }}</td>
+                    <td>{{ q.timestamp }}</td>
+                    <td>{{ q.subject }}</td>
+                    <td>{{ q.difficulty }}</td>
+                    <td>{{ q.qtype }}</td>
+                    <td>
+                        <a href="/export_quiz/{{ q.quiz_id }}/pdf" class="btn btn-sm btn-primary">PDF</a>
+                        <a href="/export_quiz/{{ q.quiz_id }}/docx" class="btn btn-sm btn-primary">Word</a>
+                        <a href="/export_quiz/{{ q.quiz_id }}/txt" class="btn btn-sm btn-primary">Text</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No quizzes taken yet.</p>
+        {% endif %}
+        <a href="/" class="btn btn-secondary">Back to Home</a>
+    </div>
+</body>
+</html>

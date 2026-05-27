@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Analytics</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>Quiz Analytics</h1>
+        <div class="card p-3 mb-3">
+            <h4>Summary</h4>
+            <ul>
+                <li>Total quizzes taken: <strong>{{ stats.total }}</strong></li>
+                <li>Average score: <strong>{{ stats.average }}</strong></li>
+                <li>Best score: <strong>{{ stats.best }}</strong></li>
+            </ul>
+        </div>
+        <a href="/history" class="btn btn-primary">View Quiz History</a>
+        <a href="/" class="btn btn-secondary">Back to Home</a>
+    </div>
+</body>
+</html>

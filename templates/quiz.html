@@ -1,0 +1,125 @@
+<html>
+<head>
+    <title>Quiz</title>
+</head>
+<body>
+    <h1>Take the Quiz</h1>
+    <form action="/quiz" method="post">
+        {% for q in questions %}
+            <div>
+                <p><strong>{{ loop.index }}. {{ q.question }}</strong></p>
+                {% for option in q.options %}
+                    {% set option_text = option.split(')', 1)[1].strip() %}
+                    <input type="radio" name="question_{{ loop.parent.index0 }}" value="{{ option_text }}"> {{ option }}<br>
+                {% endfor %}
+            </div>
+            <hr>
+        {% endfor %}
+        <input type="submit" value="Submit Quiz">
+    </form>
+</body>
+</html> {% endcomment %}
+
+
+{% comment %} 8888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888 {% endcomment %}
+
+
+
+{% comment %} <!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz</title>
+    <!-- Optionally include Bootstrap CSS for a better layout -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Take the Quiz</h1>
+        <div id="timer" class="text-right font-weight-bold"></div>
+        <form id="quiz-form" action="/quiz/{{ quiz_id }}" method="post">
+            {% for q in questions %}
+                <div class="mb-4">
+                    <p><strong>{{ loop.index }}. {{ q.question }}</strong></p>
+                    {% for option in q.options %}
+                        {% set option_text = option.split(')', 1)[1].strip() %}
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="question_{{ loop.parent.index0 }}" value="{{ option_text }}" id="q{{ loop.parent.index0 }}_{{ loop.index0 }}">
+                            <label class="form-check-label" for="q{{ loop.parent.index0 }}_{{ loop.index0 }}">
+                                {{ option }}
+                            </label>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Submit Quiz</button>
+        </form>
+    </div>
+    <script>
+        // Set timer duration in seconds (e.g., 300 seconds = 5 minutes)
+        let totalTime = 300;
+        const timerDisplay = document.getElementById('timer');
+        const timer = setInterval(() => {
+            if (totalTime <= 0) {
+                clearInterval(timer);
+                document.getElementById('quiz-form').submit();
+            } else {
+                totalTime--;
+                let minutes = Math.floor(totalTime / 60);
+                let seconds = totalTime % 60;
+                timerDisplay.textContent = `Time Left: ${minutes}m ${seconds}s`;
+            }
+        }, 1000);
+    </script>
+</body>
+</html> {% endcomment %}
+
+
+
+{% comment %} 88888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888 {% endcomment %}
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Take the Quiz</h1>
+        <div id="timer" class="text-right font-weight-bold"></div>
+        <form id="quiz-form" action="/quiz/{{ quiz_id }}" method="post">
+            {% for q in questions %}
+                <div class="mb-4">
+                    <p><strong>{{ loop.index }}. {{ q.question }}</strong></p>
+                    {% for option in q.options %}
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="question_{{ loop.parent.index0 }}" value="{{ option }}" id="q{{ loop.parent.index0 }}_{{ loop.index0 }}">
+                            <label class="form-check-label" for="q{{ loop.parent.index0 }}_{{ loop.index0 }}">{{ option }}</label>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Submit Quiz</button>
+        </form>
+    </div>
+    <script>
+        let totalTime = 300; // e.g., 5 minutes
+        const timerDisplay = document.getElementById('timer');
+        const timer = setInterval(() => {
+            if(totalTime <= 0) {
+                clearInterval(timer);
+                document.getElementById('quiz-form').submit();
+            } else {
+                totalTime--;
+                let minutes = Math.floor(totalTime / 60);
+                let seconds = totalTime % 60;
+                timerDisplay.textContent = `Time Left: ${minutes}m ${seconds}s`;
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
+
